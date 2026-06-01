@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Self AI - Setup Wizard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4648d4, #a93349);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-progress {
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-interaction {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-interaction:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(70, 72, 212, 0.1);
+        }
+        .selected-card {
+            border-color: #4648d4 !material;
+            background-color: rgba(70, 72, 212, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "primary": "#4648d4",
+                        "secondary-fixed-dim": "#ffb2b9",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-container": "#fe7488",
+                        "on-surface-variant": "#464554",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "outline-variant": "#c7c4d7",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#494bd6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#400010",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-container": "#730425",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-container": "#fffbff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-primary-fixed": "#07006c",
+                        "on-background": "#0b1c30",
+                        "secondary": "#a93349",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-primary": "#c0c1ff",
+                        "tertiary-fixed": "#e9ddff",
+                        "tertiary": "#6b38d4",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- Top Navigation (Shell Suppressed for Onboarding as per instructions) -->
+<header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-outline-variant h-20 flex items-center px-gutter">
+<div class="max-w-container-max mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Future Self AI</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-on-surface-variant">Step 2 of 5</span>
+<div class="w-32 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="step-progress h-full bg-primary" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-lg px-gutter max-w-4xl mx-auto">
+<!-- Hero Header -->
+<div class="mb-lg text-center">
+<h1 class="font-display-lg text-display-lg gradient-text mb-sm">Tell me how you handle life.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Understanding your cognitive patterns helps me tailor your future self's voice and guidance strategy.
+            </p>
+</div>
+<form class="space-y-lg" id="wizard-form">
+<!-- Section 1: Reaction Patterns (Single Select) -->
+<section class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">psychology</span>
+                    Reaction Patterns
+                </h2>
+<div class="grid grid-cols-1 gap-md">
+<!-- Question 1 -->
+<div class="glass-panel p-md rounded-xl space-y-md">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Social Response</label>
+<p class="font-body-lg text-body-lg font-medium">You send an important message and get no reply for hours. Your immediate thought is...</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'social')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"They're busy, I'll hear back eventually."</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'social')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"Did I say something wrong?"</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'social')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"I'll follow up until they answer."</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'social')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"Whatever, it wasn't that important."</span>
+</button>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="glass-panel p-md rounded-xl space-y-md">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Feedback Loop</label>
+<p class="font-body-lg text-body-lg font-medium">Someone criticizes something you worked hard on. You usually...</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'feedback')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">Listen objectively and improve.</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'feedback')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">Feel a sting and take it personally.</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'feedback')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">Defend your choices immediately.</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'feedback')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">Lose interest in the project entirely.</span>
+</button>
+</div>
+</div>
+<!-- Question 3 -->
+<div class="glass-panel p-md rounded-xl space-y-md">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Error Handling</label>
+<p class="font-body-lg text-body-lg font-medium">You make a mistake that causes a minor setback. Your self-talk is...</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'error')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"It's a lesson learned, moving on."</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'error')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"I can't believe I was so stupid."</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'error')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"How do I fix this right now?"</span>
+</button>
+<button class="card-interaction text-left p-sm border border-outline-variant rounded-lg bg-surface hover:border-primary group" onclick="selectCard(this, 'error')" type="button">
+<span class="font-body-md text-body-md group-hover:text-primary">"Maybe I'm not cut out for this."</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Overwhelmed & Causes (Multi-Select) -->
+<section class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">warning</span>
+                    Pressure Points
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Overwhelm Multi-select -->
+<div class="glass-panel p-md rounded-xl space-y-md">
+<p class="font-body-lg text-body-lg font-medium">When life becomes overwhelming, I tend to... <span class="text-on-surface-variant font-normal text-body-md">(Select all that apply)</span></p>
+<div class="flex flex-wrap gap-xs">
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Avoid tasks</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Sleep more</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Work harder</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Socially isolate</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Seek distraction</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Ask for help</button>
+</div>
+</div>
+<!-- Causes Multi-select -->
+<div class="glass-panel p-md rounded-xl space-y-md">
+<p class="font-body-lg text-body-lg font-medium">What usually causes your worst days?</p>
+<div class="flex flex-wrap gap-xs">
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Failure</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Money</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Stress</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Health</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Loneliness</button>
+<button class="px-sm py-xs rounded-full border border-outline-variant bg-surface-container-low text-label-md font-label-md card-interaction hover:border-primary transition-all" onclick="toggleChip(this)" type="button">Stagnation</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: The Friction (Single Select) -->
+<section class="space-y-md">
+<div class="glass-panel p-md rounded-xl space-y-md border-l-4 border-l-secondary">
+<h2 class="font-headline-md text-headline-md text-secondary">The Core Friction</h2>
+<p class="font-body-lg text-body-lg font-medium">In your personal growth journey, what do you find harder?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<button class="card-interaction text-left p-md border border-outline-variant rounded-xl bg-surface hover:border-secondary flex items-center gap-md group" onclick="selectCard(this, 'friction')" type="button">
+<span class="material-symbols-outlined text-secondary text-3xl">play_arrow</span>
+<div>
+<span class="font-headline-md text-headline-md block group-hover:text-secondary">Starting</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Overcoming inertia and initial resistance.</span>
+</div>
+</button>
+<button class="card-interaction text-left p-md border border-outline-variant rounded-xl bg-surface hover:border-secondary flex items-center gap-md group" onclick="selectCard(this, 'friction')" type="button">
+<span class="material-symbols-outlined text-secondary text-3xl">sync</span>
+<div>
+<span class="font-headline-md text-headline-md block group-hover:text-secondary">Staying consistent</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Maintaining momentum after the novelty wears off.</span>
+</div>
+</button>
+<button class="card-interaction text-left p-md border border-outline-variant rounded-xl bg-surface hover:border-secondary flex items-center gap-md group" onclick="selectCard(this, 'friction')" type="button">
+<span class="material-symbols-outlined text-secondary text-3xl">done_all</span>
+<div>
+<span class="font-headline-md text-headline-md block group-hover:text-secondary">Finishing</span>
+<span class="font-body-md text-body-md text-on-surface-variant">The final 10% that requires deep discipline.</span>
+</div>
+</button>
+<button class="card-interaction text-left p-md border border-outline-variant rounded-xl bg-surface hover:border-secondary flex items-center gap-md group" onclick="selectCard(this, 'friction')" type="button">
+<span class="material-symbols-outlined text-secondary text-3xl">psychology_alt</span>
+<div>
+<span class="font-headline-md text-headline-md block group-hover:text-secondary">Believing it's possible</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Overcoming internal doubt and cynicism.</span>
+</div>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation -->
+<div class="flex justify-between items-center pt-md">
+<button class="px-lg py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container rounded-full transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Previous
+                </button>
+<button class="px-lg py-sm font-label-md text-label-md bg-gradient-to-r from-primary to-secondary text-on-primary rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2" type="button">
+                    Continue to Vision
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Decorative Element -->
+<div class="fixed -bottom-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+<div class="fixed top-40 -left-20 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] -z-10"></div>
+</main>
+<script>
+        function selectCard(element, group) {
+            // Unselect all in group
+            const buttons = element.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-primary', 'bg-primary-container/5', 'border-secondary', 'bg-secondary-container/5');
+            });
+            
+            // Highlight selected
+            const activeColor = group === 'friction' ? 'border-secondary' : 'border-primary';
+            const bgColor = group === 'friction' ? 'bg-secondary-container/5' : 'bg-primary-container/5';
+            
+            element.classList.add(activeColor, bgColor);
+        }
+
+        function toggleChip(element) {
+            const isSelected = element.classList.contains('bg-primary');
+            if (isSelected) {
+                element.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+                element.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+            } else {
+                element.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+                element.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+            }
+        }
+
+        // Atmosphere interaction
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelectorAll('.glass-panel').forEach(panel => {
+                const shiftX = (x - 0.5) * 5;
+                const shiftY = (y - 0.5) * 5;
+                panel.style.boxShadow = `${shiftX}px ${shiftY}px 20px rgba(70, 72, 212, 0.03)`;
+            });
+        });
+    </script>
+</body></html>

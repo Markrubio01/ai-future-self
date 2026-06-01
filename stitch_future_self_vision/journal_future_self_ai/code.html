@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Reflection | Future Self AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+        .mood-btn:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        .mood-btn.active {
+            background-color: var(--tw-primary-container);
+            color: white;
+        }
+        .writing-surface {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .writing-surface:focus-within {
+            border-color: #4648d4;
+            box-shadow: 0 0 0 4px rgba(70, 72, 212, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#eff4ff",
+                      "primary": "#4648d4",
+                      "secondary-fixed-dim": "#ffb2b9",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-container": "#fe7488",
+                      "on-surface-variant": "#464554",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "outline-variant": "#c7c4d7",
+                      "surface": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#213145",
+                      "surface-tint": "#494bd6",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#400010",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#0b1c30",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-container": "#730425",
+                      "surface-dim": "#cbdbf5",
+                      "on-primary-container": "#fffbff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-primary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "secondary": "#a93349",
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-primary": "#c0c1ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "tertiary": "#6b38d4",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "base": "4px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Desktop Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-full py-md h-screen w-64 fixed left-0 top-0 bg-white/80 backdrop-blur-xl border-r border-outline-variant z-50">
+<div class="px-md mb-lg">
+<h1 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary leading-tight">Future Self AI</h1>
+<p class="font-body-md text-on-surface-variant opacity-70">Visionary Growth</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-body-md">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-body-md">Goals</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-body-md">Routines</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-primary font-bold border-r-4 border-primary hover:bg-primary-container/10 transition-all duration-200 bg-primary-container/5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-body-md">Journal</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-body-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-md">Insights</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="px-md pt-md border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full object-cover" data-alt="A professional and artistic portrait of a focused person, soft natural lighting highlighting facial features, modern minimalist environment background with cool blue tones, high quality digital photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhHkmSrfA-MyrMZ8bjANWJPYHHyc0I9xOheZ8T5vZyfPW03E243pKi_n0Wx20mIcLSlZqpcQ4dcbUMiD8hjnCpinl_BumrW-fMgxoPXRRsQBZ2ExLlRZyWyiVdXHL8sS0-GcvqwBLEVwIN8SRgEjymuLVyp88ss3riyEu3ofTMHRGGNAatY1PfjG1SUxUhvqscyyjIQsO57zZlmokMnaybBMEFeB5EcukzDuzjpKyCizVOmwx57J_9zx31k8N520vVB6GTLw88Wf1q"/>
+<div>
+<p class="font-label-md text-on-surface">Alex Visionary</p>
+<p class="text-[10px] text-primary uppercase tracking-widest font-bold">Pro Member</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top AppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-40 ml-0 md:ml-64 backdrop-blur-xl bg-white/80 border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Daily Reflection</h2>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-64 p-gutter max-w-6xl mx-auto flex flex-col lg:flex-row gap-lg">
+<!-- Writing Section (Left Column) -->
+<section class="flex-grow space-y-md mb-xl md:mb-0">
+<div class="bg-white/40 border border-outline-variant rounded-xl p-md">
+<div class="mb-lg">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Today's Entry</h3>
+<p class="font-body-md text-on-surface-variant">The future is built on today's awareness.</p>
+</div>
+<!-- Reflection Form -->
+<form class="space-y-lg">
+<!-- Mood Selector -->
+<div>
+<label class="font-label-md text-on-surface-variant mb-3 block">How do you feel?</label>
+<div class="flex flex-wrap gap-sm">
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl hover:bg-primary/10 transition-colors" title="Radiant" type="button">☀️</button>
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl active border-2 border-primary" title="Optimistic" type="button">😊</button>
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl hover:bg-primary/10 transition-colors" title="Neutral" type="button">😐</button>
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl hover:bg-primary/10 transition-colors" title="Reflective" type="button">🤔</button>
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl hover:bg-primary/10 transition-colors" title="Tired" type="button">😴</button>
+<button class="mood-btn flex flex-col items-center justify-center p-3 w-16 h-16 rounded-xl glass-panel text-2xl hover:bg-primary/10 transition-colors" title="Challenged" type="button">⛈️</button>
+</div>
+</div>
+<!-- Question 1 -->
+<div class="writing-surface group border border-outline-variant bg-white/60 p-md rounded-xl transition-all">
+<label class="font-label-md text-primary mb-xs block">What went well?</label>
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface p-0 placeholder-outline-variant resize-none h-24" placeholder="Identify your wins, no matter how small..."></textarea>
+</div>
+<!-- Question 2 -->
+<div class="writing-surface group border border-outline-variant bg-white/60 p-md rounded-xl transition-all">
+<label class="font-label-md text-secondary mb-xs block">What was difficult?</label>
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface p-0 placeholder-outline-variant resize-none h-24" placeholder="Acknowledging obstacles is the first step to overcoming them..."></textarea>
+</div>
+<!-- Question 3 -->
+<div class="writing-surface group border border-outline-variant bg-white/60 p-md rounded-xl transition-all">
+<label class="font-label-md text-tertiary mb-xs block">What will you improve?</label>
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface p-0 placeholder-outline-variant resize-none h-24" placeholder="Set an intention for tomorrow's growth..."></textarea>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-end gap-sm pt-md">
+<button class="w-full sm:w-auto px-lg py-3 rounded-full border border-primary text-primary font-label-md hover:bg-primary/5 transition-colors" type="button">
+                            Save Draft
+                        </button>
+<button class="w-full sm:w-auto px-lg py-3 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-label-md shadow-lg shadow-primary/20 hover:scale-102 transition-transform" type="submit">
+                            Submit Reflection
+                        </button>
+</div>
+</form>
+</div>
+</section>
+<!-- Glassmorphism Sidebar (Right Column) -->
+<aside class="w-full lg:w-80 space-y-md">
+<div class="glass-panel rounded-2xl p-md sticky top-24">
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-md text-headline-md text-on-surface">Recent Entries</h4>
+<span class="material-symbols-outlined text-outline">history</span>
+</div>
+<div class="space-y-sm">
+<!-- Entry Card -->
+<div class="p-sm rounded-xl hover:bg-white/40 transition-colors border border-transparent hover:border-outline-variant cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-sm font-bold text-primary">OCT 24</span>
+<span class="text-xs text-on-surface-variant">4:15 PM</span>
+</div>
+<p class="font-body-md text-on-surface font-medium truncate mb-1">Mindful Morning Walk</p>
+<p class="text-xs text-on-surface-variant line-clamp-2">Felt extremely grounded today. The focus on breathing really helped manage the stress of the quarterly report...</p>
+<div class="mt-2 flex gap-1">
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="w-1 h-1 rounded-full bg-primary/40"></span>
+</div>
+</div>
+<!-- Entry Card -->
+<div class="p-sm rounded-xl hover:bg-white/40 transition-colors border border-transparent hover:border-outline-variant cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-sm font-bold text-primary">OCT 23</span>
+<span class="text-xs text-on-surface-variant">11:00 PM</span>
+</div>
+<p class="font-body-md text-on-surface font-medium truncate mb-1">Deep Work Breakthrough</p>
+<p class="text-xs text-on-surface-variant line-clamp-2">Finally solved the architecture bottleneck. It was tough but sitting with the problem worked...</p>
+<div class="mt-2 flex gap-1">
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="w-1 h-1 rounded-full bg-secondary/40"></span>
+</div>
+</div>
+<!-- Entry Card -->
+<div class="p-sm rounded-xl hover:bg-white/40 transition-colors border border-transparent hover:border-outline-variant cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-label-sm font-bold text-primary">OCT 22</span>
+<span class="text-xs text-on-surface-variant">9:30 AM</span>
+</div>
+<p class="font-body-md text-on-surface font-medium truncate mb-1">Rest and Recovery</p>
+<p class="text-xs text-on-surface-variant line-clamp-2">Taking it slow today. Realized that pushing hard 24/7 isn't sustainable for long term goals...</p>
+<div class="mt-2 flex gap-1">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+<span class="w-1 h-1 rounded-full bg-tertiary/40"></span>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-2 text-primary font-label-md flex items-center justify-center gap-2 hover:opacity-80 transition-opacity">
+                    View Full Archive
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Insights Widget -->
+<div class="bg-primary/5 border border-primary/20 rounded-2xl p-md">
+<div class="flex items-center gap-2 mb-xs text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span class="font-label-md uppercase tracking-wider">AI Insight</span>
+</div>
+<p class="text-sm text-on-surface italic">"You've been reflecting on growth 5 days in a row. Your sentiment patterns show a 15% increase in optimism."</p>
+</div>
+</aside>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 md:hidden backdrop-blur-xl bg-white/80 border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-sm">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-sm">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm">Insights</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for mood selection
+        const moodButtons = document.querySelectorAll('.mood-btn');
+        moodButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                moodButtons.forEach(b => {
+                    b.classList.remove('active', 'border-2', 'border-primary');
+                    b.classList.add('hover:bg-primary/10');
+                });
+                btn.classList.add('active', 'border-2', 'border-primary');
+                btn.classList.remove('hover:bg-primary/10');
+            });
+        });
+
+        // Form focus effect
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(ta => {
+            ta.addEventListener('focus', () => {
+                ta.parentElement.classList.add('ring-2', 'ring-primary/20', 'border-primary');
+            });
+            ta.addEventListener('blur', () => {
+                ta.parentElement.classList.remove('ring-2', 'ring-primary/20', 'border-primary');
+            });
+        });
+    </script>
+</body></html>

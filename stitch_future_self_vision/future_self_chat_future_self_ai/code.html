@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Self AI - Chat Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        
+        .message-enter {
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+<!-- CSS and Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#eff4ff",
+                      "primary": "#4648d4",
+                      "secondary-fixed-dim": "#ffb2b9",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-container": "#fe7488",
+                      "on-surface-variant": "#464554",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "outline-variant": "#c7c4d7",
+                      "surface": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary-fixed-variant": "#891933",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "outline": "#767586",
+                      "primary-container": "#6063ee",
+                      "tertiary-container": "#8455ef",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#ffdadc",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#213145",
+                      "surface-tint": "#494bd6",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#400010",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#0b1c30",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-container": "#730425",
+                      "surface-dim": "#cbdbf5",
+                      "on-primary-container": "#fffbff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-primary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "secondary": "#a93349",
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-primary": "#c0c1ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "tertiary": "#6b38d4",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "base": "4px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col h-full py-md bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-r border-outline-variant dark:border-outline shadow-sm h-screen w-64 fixed left-0 top-0 z-50">
+<div class="px-md mb-lg">
+<h1 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Future Self</h1>
+<p class="text-on-surface-variant font-label-sm px-1">Visionary Growth</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-sm overflow-y-auto">
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-primary font-bold border-r-4 border-primary bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-label-md">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-md">Goals</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-label-md">Routines</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md">Journal</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md">Insights</span>
+</a>
+</div>
+<div class="px-sm mt-auto border-t border-outline-variant pt-md flex flex-col gap-1">
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-md py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Shell -->
+<main class="md:ml-64 flex flex-col min-h-screen relative overflow-hidden bg-surface">
+<!-- Header / Top Bar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-20 backdrop-blur-xl bg-white/80 border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="relative group cursor-pointer">
+<div class="absolute -inset-1 bg-gradient-to-tr from-primary to-secondary rounded-full opacity-75 blur-sm group-hover:opacity-100 transition duration-300"></div>
+<img alt="Future Self Avatar" class="relative w-12 h-12 rounded-full border-2 border-white object-cover" data-alt="A futuristic AI portrait of a serene woman with ethereal, translucent skin that glows with soft indigo light. She is set against a minimalist background of blurred geometric glass structures. The lighting is soft and high-key, using a clean light-mode palette of whites and soft pastels to convey wisdom and technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAODExP7IZniP_IHkL7eaZ7EgxzyjgRFKw01smbM3axQR0uT4YT4m4_CrgfnIveSPBZs_NqNYTJCgVGCfsE6DVs5En6sjgxmjuZj3ajEf1F4-pDaBZE6D7-klTTf4eHM658jyFOIs1gP_nOGiomEmv_HP9NNvSPFq1TREafTrzoYipAwdimPCYsMscbStgEm6f6IOVvyX4Q5FTtErWmL3KSdppy6V27gBUsb3aFYMMGVdkCXsMslorNP7i6yX7xJwaUTP3Ie5uovKY2"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary leading-tight">Elara <span class="font-body-md text-on-surface-variant text-sm font-normal ml-2 tracking-wide">(Future Self)</span></h2>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-green-500"></span>
+<p class="font-label-sm text-outline tracking-wider">ONLINE · GUIDING YOUR VISION</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">settings_voice</span>
+</button>
+</div>
+</header>
+<!-- Chat Canvas -->
+<section class="flex-1 overflow-y-auto px-gutter py-lg chat-scroll flex flex-col gap-lg max-w-4xl mx-auto w-full pb-32">
+<!-- System Timestamp -->
+<div class="flex justify-center">
+<span class="bg-surface-container text-outline px-4 py-1 rounded-full font-label-sm uppercase tracking-widest">Today</span>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col gap-2 items-start max-w-[85%] message-enter">
+<div class="px-md py-4 rounded-2xl rounded-tl-none bg-secondary-fixed text-on-secondary-container shadow-sm border border-outline-variant/30 leading-relaxed font-body-md">
+                    Hello, visionary. I was just reflecting on your quarterly goal of mastering mindful productivity. How are you feeling about the progress we've tracked this week?
+                </div>
+<span class="text-xs text-outline px-2">09:41 AM</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-2 items-end max-w-[85%] ml-auto message-enter" style="animation-delay: 0.2s;">
+<div class="px-md py-4 rounded-2xl rounded-tr-none bg-primary text-on-primary shadow-lg border border-primary-container leading-relaxed font-body-md">
+                    To be honest, I'm struggling today. I feel like I'm falling behind on my routines and the workload is becoming overwhelming.
+                </div>
+<span class="text-xs text-outline px-2">09:43 AM</span>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col gap-2 items-start max-w-[85%] message-enter" style="animation-delay: 0.4s;">
+<div class="px-md py-4 rounded-2xl rounded-tl-none bg-secondary-fixed text-on-secondary-container shadow-sm border border-outline-variant/30 leading-relaxed font-body-md">
+                    It's okay to feel overwhelmed. Remember, we're building a journey, not a sprint. Let's look at your "Focus Hours" data—you've actually maintained a 70% consistency rate even with the increased workload.
+                    <br/><br/>
+                    Would you like to explore some micro-adjustments for your routines today, or do you need a moment for a guided mental reset?
+                </div>
+<span class="text-xs text-outline px-2">09:44 AM</span>
+</div>
+<!-- Typing Indicator (Visible only when AI is "thinking") -->
+<div class="flex items-center gap-1 text-primary opacity-60 ml-2 mt-2" id="typing-indicator">
+<div class="w-1.5 h-1.5 bg-current rounded-full animate-bounce" style="animation-delay: 0s"></div>
+<div class="w-1.5 h-1.5 bg-current rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 h-1.5 bg-current rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+<span class="ml-2 font-label-sm text-outline tracking-wider">ELARA IS REFLECTING...</span>
+</div>
+</section>
+<!-- Fixed Bottom Input Area -->
+<div class="fixed bottom-0 left-0 md:left-64 right-0 p-gutter z-30">
+<div class="max-w-4xl mx-auto space-y-md">
+<!-- Quick Suggestion Chips -->
+<div class="flex flex-wrap gap-sm justify-center">
+<button class="bg-white/90 border border-outline-variant px-md py-2 rounded-full font-label-md text-on-surface-variant hover:bg-primary-container/10 hover:border-primary/30 transition-all duration-200 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">mood_bad</span>
+                        "I'm struggling today"
+                    </button>
+<button class="bg-white/90 border border-outline-variant px-md py-2 rounded-full font-label-md text-on-surface-variant hover:bg-primary-container/10 hover:border-primary/30 transition-all duration-200 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">analytics</span>
+                        "Review my progress"
+                    </button>
+<button class="bg-white/90 border border-outline-variant px-md py-2 rounded-full font-label-md text-on-surface-variant hover:bg-primary-container/10 hover:border-primary/30 transition-all duration-200 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">auto_fix_high</span>
+                        "Motivate me"
+                    </button>
+</div>
+<!-- Main Input Console -->
+<div class="glass-panel border border-outline-variant shadow-lg rounded-3xl p-2 flex items-end gap-2 group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300">
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl text-outline hover:text-primary hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 min-h-[48px] py-3 px-1">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none font-body-md text-on-surface placeholder:text-outline max-h-48 overflow-y-auto" id="chat-input" placeholder="Message Elara..." rows="1"></textarea>
+</div>
+<div class="flex items-center gap-1 p-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl text-outline hover:text-primary hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl bg-gradient-to-tr from-primary to-primary-container text-white shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200" id="send-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+</main>
+<!-- Mobile Navigation (Bottom Bar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 md:hidden backdrop-blur-xl bg-white/80 dark:bg-inverse-surface/80 border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-sm text-label-sm">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+</nav>
+<script>
+        const input = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const chatCanvas = document.querySelector('section');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        // Auto-resize textarea
+        input.addEventListener('input', () => {
+            input.style.height = 'auto';
+            input.style.height = input.scrollHeight + 'px';
+        });
+
+        const appendMessage = (text, isUser = true) => {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const messageDiv = document.createElement('div');
+            messageDiv.className = isUser 
+                ? "flex flex-col gap-2 items-end max-w-[85%] ml-auto message-enter"
+                : "flex flex-col gap-2 items-start max-w-[85%] message-enter";
+            
+            const contentClass = isUser
+                ? "bg-primary text-on-primary border-primary-container shadow-lg"
+                : "bg-secondary-fixed text-on-secondary-container shadow-sm border border-outline-variant/30";
+
+            messageDiv.innerHTML = `
+                <div class="px-md py-4 rounded-2xl ${isUser ? 'rounded-tr-none' : 'rounded-tl-none'} ${contentClass} leading-relaxed font-body-md">
+                    ${text}
+                </div>
+                <span class="text-xs text-outline px-2">${time}</span>
+            `;
+
+            chatCanvas.insertBefore(messageDiv, typingIndicator);
+            chatCanvas.scrollTop = chatCanvas.scrollHeight;
+        };
+
+        sendBtn.addEventListener('click', () => {
+            const text = input.value.trim();
+            if (text) {
+                appendMessage(text, true);
+                input.value = '';
+                input.style.height = 'auto';
+                
+                // Show typing indicator
+                typingIndicator.classList.remove('hidden');
+                typingIndicator.classList.add('flex');
+                
+                // Fake AI reply delay
+                setTimeout(() => {
+                    typingIndicator.classList.add('hidden');
+                    typingIndicator.classList.remove('flex');
+                    appendMessage("I hear you. Let's take a deep breath together. Focusing on your core priorities is the first step back to clarity. Which one task today feels most meaningful to your future self?", false);
+                }, 2000);
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+
+        // Initialize state
+        window.addEventListener('DOMContentLoaded', () => {
+            typingIndicator.classList.add('hidden');
+            chatCanvas.scrollTop = chatCanvas.scrollHeight;
+        });
+    </script>
+</body></html>

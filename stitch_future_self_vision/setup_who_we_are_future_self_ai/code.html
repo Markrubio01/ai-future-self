@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Self AI - Getting to Know You</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .step-progress-glow {
+            box-shadow: 0 0 15px rgba(70, 72, 212, 0.3);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4648d4 !important;
+            box-shadow: 0 0 0 4px rgba(70, 72, 212, 0.1);
+        }
+        .chip-active {
+            background-color: #4648d4;
+            color: #ffffff;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            border-color: #4648d4;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "surface-container-low": "#eff4ff",
+                "primary": "#4648d4",
+                "secondary-fixed-dim": "#ffb2b9",
+                "on-tertiary-fixed-variant": "#5516be",
+                "surface-container-high": "#dce9ff",
+                "secondary-container": "#fe7488",
+                "on-surface-variant": "#464554",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed-dim": "#d0bcff",
+                "outline-variant": "#c7c4d7",
+                "surface": "#f8f9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "surface-container": "#e5eeff",
+                "on-secondary": "#ffffff",
+                "outline": "#767586",
+                "primary-container": "#6063ee",
+                "tertiary-container": "#8455ef",
+                "primary-fixed-dim": "#c0c1ff",
+                "surface-bright": "#f8f9ff",
+                "secondary-fixed": "#ffdadc",
+                "on-tertiary": "#ffffff",
+                "error": "#ba1a1a",
+                "inverse-surface": "#213145",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-surface": "#0b1c30",
+                "surface-variant": "#d3e4fe",
+                "on-secondary-container": "#730425",
+                "surface-dim": "#cbdbf5",
+                "on-primary-container": "#fffbff",
+                "background": "#f8f9ff",
+                "on-tertiary-container": "#fffbff",
+                "on-error-container": "#93000a",
+                "secondary": "#a93349",
+                "primary-fixed": "#e1e0ff",
+                "tertiary-fixed": "#e9ddff",
+                "tertiary": "#6b38d4",
+                "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "xl": "80px",
+                "container-max": "1280px",
+                "md": "24px",
+                "lg": "48px",
+                "gutter": "24px"
+              },
+              "fontFamily": {
+                "body-md": ["Inter"],
+                "label-md": ["Geist"],
+                "headline-lg": ["Geist"],
+                "display-lg": ["Geist"],
+                "headline-md": ["Geist"]
+              },
+              "fontSize": {
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">Future Self AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center">
+<!-- Progress Header -->
+<div class="w-full mb-12 flex flex-col items-center">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-primary/10 text-primary px-4 py-1 rounded-full font-label-sm text-label-sm">Step 1 of 4</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">Foundations</div>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden mb-12">
+<div class="w-1/4 h-full bg-gradient-to-r from-primary to-secondary step-progress-glow transition-all duration-700"></div>
+</div>
+<h1 class="font-display-lg text-display-lg text-center mb-4 tracking-tight">
+                Before I can help you become who you want to be, <span class="text-primary italic">I need to know who we are.</span>
+</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant text-center">Let's start simple.</p>
+</div>
+<section class="w-full space-y-16">
+<!-- Basic Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="font-label-md text-label-md ml-1">Legal Name</label>
+<input class="w-full px-6 py-4 rounded-xl border border-outline-variant bg-white transition-all text-body-md font-body-md" placeholder="e.g. Alexander Hamilton" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md ml-1">How should I call you?</label>
+<input class="w-full px-6 py-4 rounded-xl border border-outline-variant bg-white transition-all text-body-md font-body-md" placeholder="e.g. Alex" type="text"/>
+</div>
+</div>
+<!-- Question Card 1 -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md">Imagine you walk into a room...</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="groups">groups</span>
+<p class="font-body-md text-body-md font-medium">I head straight for the center to greet everyone I know.</p>
+</button>
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="coffee">coffee</span>
+<p class="font-body-md text-body-md font-medium">I find a quiet corner and wait for someone to approach me.</p>
+</button>
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="search">search</span>
+<p class="font-body-md text-body-md font-medium">I observe the layout and people before deciding where to stand.</p>
+</button>
+</div>
+</div>
+<!-- Question Card 2 -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md">You have a free Saturday...</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="hiking">hiking</span>
+<p class="font-body-md text-body-md font-medium">Out in nature, exploring new trails and pushing limits.</p>
+</button>
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="book_2">book_2</span>
+<p class="font-body-md text-body-md font-medium">Curled up at home with a book or a personal project.</p>
+</button>
+<button class="card-hover text-left p-6 rounded-2xl border border-outline-variant glass-panel transition-all group" onclick="toggleSelect(this)">
+<span class="material-symbols-outlined mb-4 text-primary" data-icon="stadium">stadium</span>
+<p class="font-body-md text-body-md font-medium">Catching a show, meeting friends, and being where the action is.</p>
+</button>
+</div>
+</div>
+<!-- Text Areas -->
+<div class="space-y-12">
+<div class="space-y-4">
+<label class="font-headline-md text-headline-md block">People often misunderstand me because...</label>
+<textarea class="w-full p-6 rounded-2xl border border-outline-variant bg-white transition-all text-body-md font-body-md resize-none" placeholder="Deep down, I'm actually..." rows="4"></textarea>
+</div>
+<div class="space-y-4">
+<label class="font-headline-md text-headline-md block">What makes you feel most like yourself?</label>
+<textarea class="w-full p-6 rounded-2xl border border-outline-variant bg-white transition-all text-body-md font-body-md resize-none" placeholder="I feel truly alive when I'm..." rows="4"></textarea>
+</div>
+</div>
+<!-- Multi-select Chips -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md">Things you could talk about for hours</h3>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Gaming</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Reading</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Coding</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">AI Ethics</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Space Travel</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Gardening</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Productivity</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Cooking</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">History</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant font-label-md text-label-md transition-all hover:bg-primary/5" onclick="toggleChip(this)">Digital Art</button>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-12 flex justify-between items-center border-t border-outline-variant/30">
+<button class="text-on-surface-variant font-label-md text-label-md hover:underline decoration-primary transition-all">Save draft for later</button>
+<button class="px-10 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-headline-md text-headline-md shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                    Next: Vision &amp; Goals
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer decoration -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary opacity-20"></div>
+<script>
+        function toggleChip(el) {
+            el.classList.toggle('chip-active');
+            el.classList.toggle('border-primary');
+        }
+
+        function toggleSelect(el) {
+            // Find all siblings and remove state
+            const buttons = el.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-primary', 'bg-primary/5');
+            });
+            // Add state to active
+            el.classList.add('border-primary', 'bg-primary/5');
+        }
+
+        // Add visual interest to textareas as they type
+        document.querySelectorAll('textarea').forEach(area => {
+            area.addEventListener('input', (e) => {
+                if(e.target.value.length > 0) {
+                    e.target.classList.add('border-primary/50');
+                } else {
+                    e.target.classList.remove('border-primary/50');
+                }
+            });
+        });
+    </script>
+</body></html>

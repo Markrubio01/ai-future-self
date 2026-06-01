@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Goal Details - Future Self AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "primary": "#4648d4",
+                        "secondary-fixed-dim": "#ffb2b9",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-container": "#fe7488",
+                        "on-surface-variant": "#464554",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "outline-variant": "#c7c4d7",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#494bd6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#400010",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-container": "#730425",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-container": "#fffbff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-primary-fixed": "#07006c",
+                        "on-background": "#0b1c30",
+                        "secondary": "#a93349",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-primary": "#c0c1ff",
+                        "tertiary-fixed": "#e9ddff",
+                        "tertiary": "#6b38d4",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4648d4, #a93349);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-button {
+            background: linear-gradient(to right, #4648d4, #a93349);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c7c4d7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen overflow-x-hidden">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col h-full py-md bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-r border-outline-variant dark:border-outline shadow-sm h-screen w-64 fixed left-0 top-0 z-50">
+<div class="px-md mb-lg">
+<h1 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary leading-tight">Future Self AI</h1>
+<p class="font-body-md text-on-surface-variant opacity-70">Visionary Growth</p>
+</div>
+<nav class="flex-1 space-y-1 px-sm">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-body-md">Chat</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-body-md">Goals</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-body-md">Routines</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-body-md">Journal</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-body-md">Progress</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-body-md">Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-sm space-y-1">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md">Profile</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-40 ml-0 md:ml-64 backdrop-blur-xl bg-white/80 dark:bg-inverse-surface/80 border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<button class="md:hidden p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Mastering Calm Mindset</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">account_circle</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-0 md:ml-64 p-sm md:p-md lg:p-lg">
+<div class="max-w-container-max mx-auto space-y-md">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+<!-- Section: Overview & Stats (Span 8) -->
+<div class="lg:col-span-8 space-y-md">
+<!-- Hero Glass Card -->
+<section class="glass-panel rounded-3xl p-lg relative overflow-hidden shadow-sm">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -mr-32 -mt-32"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-md">
+<div>
+<span class="px-sm py-1 bg-primary/10 text-primary rounded-full font-label-sm uppercase tracking-wider mb-sm inline-block">Long-term Vision</span>
+<h3 class="font-headline-lg text-headline-lg mb-sm">Mastering Calm Mindset</h3>
+<p class="font-body-md text-on-surface-variant max-w-xl">
+                                        Developing a bulletproof internal state through daily meditation, cognitive restructuring, and stress-response training to navigate high-stakes environments with grace.
+                                    </p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-on-surface-variant">Deadline</p>
+<p class="font-headline-md text-primary">Dec 31, 2024</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-md pt-md border-t border-outline-variant">
+<div>
+<p class="font-label-sm text-on-surface-variant">Total Progress</p>
+<p class="font-headline-md text-on-surface">64%</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full mt-xs overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 64%"></div>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Days Remaining</p>
+<p class="font-headline-md text-on-surface">142</p>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant">Consistency</p>
+<p class="font-headline-md text-on-surface">92%</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Milestones Checklist -->
+<section class="glass-panel rounded-3xl p-md shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h4 class="font-headline-md text-headline-md">Key Milestones</h4>
+<button class="text-primary font-label-md hover:underline">+ Add Milestone</button>
+</div>
+<div class="space-y-sm">
+<!-- Milestone Card 1 (Completed) -->
+<div class="flex items-center gap-md p-md bg-surface-container-low/50 rounded-2xl border border-outline-variant/30">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<div class="flex-grow">
+<p class="font-label-md text-on-surface line-through opacity-60">Complete 30-day Foundation Course</p>
+<p class="font-label-sm text-on-surface-variant">Achieved Jun 12</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Milestone Card 2 (Active) -->
+<div class="flex items-center gap-md p-md bg-white rounded-2xl border border-primary/20 shadow-sm">
+<div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-primary/30 flex items-center justify-center cursor-pointer hover:border-primary transition-colors">
+</div>
+<div class="flex-grow">
+<p class="font-label-md text-on-surface">Implement Morning Breathwork (Level 2)</p>
+<p class="font-label-sm text-primary">Due in 5 days</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<!-- Milestone Card 3 (Future) -->
+<div class="flex items-center gap-md p-md bg-white rounded-2xl border border-outline-variant/30">
+<div class="flex-shrink-0 w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center">
+</div>
+<div class="flex-grow">
+<p class="font-label-md text-on-surface">Publish 'Calm Under Pressure' Case Study</p>
+<p class="font-label-sm text-on-surface-variant">Planned for Oct 15</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Section: Insights & Related (Span 4) -->
+<div class="lg:col-span-4 space-y-md">
+<!-- Future Self Advice Card -->
+<section class="gradient-button rounded-3xl p-lg text-white shadow-lg relative overflow-hidden group">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-from),_transparent)] opacity-20 transition-transform group-hover:scale-110 duration-500"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<span class="material-symbols-outlined text-display-lg opacity-40 mb-md" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="font-headline-md italic mb-lg leading-relaxed">
+                                "The version of you in 5 years is cheering you on. This discomfort you feel is just the stretching of your capabilities. Breathe through the wall."
+                            </p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border-2 border-white/40 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A focused and serene portrait of an older, wiser man with a gentle smile and graying hair, dressed in minimalist high-tech apparel, set against a blurred background of a futuristic high-rise library with soft blue and white ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxq_RunFpJf44M4mmSJAvvo57aX_Diy22IbfXjZnlDnR05aMFwj4M2q2EQzcjrr6WJeG6XCb33fe7sXHbonuC1CzXzTHXOxDB-NKwIzrPRYOYdLs7A1tJbN-QGjFuOtzUNGX8ow8fP8tLRGIBIenNdGZsTUcatfzN3RNJiN64YHyK1CGr8lN8lz9BkiiE41Ilw-vT_8KcUjttNasLOqnRoKLaQkcywL6LvW-ZeXlEoyFtES6BVN62-f6-p1EzS-8GOFc11pswcvZIW"/>
+</div>
+<div>
+<p class="font-label-sm">Future You</p>
+<p class="font-label-sm opacity-60">Year 2029</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Progress Chart Placeholder -->
+<section class="glass-panel rounded-3xl p-md shadow-sm h-[280px] flex flex-col">
+<h4 class="font-label-md text-on-surface-variant mb-md">Mindset Clarity Index</h4>
+<div class="flex-1 w-full flex items-end gap-2 pb-sm">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 40%"></div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 55%"></div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 35%"></div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 70%"></div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 85%"></div>
+<div class="w-full bg-primary/20 rounded-t-lg transition-all hover:bg-primary" style="height: 65%"></div>
+<div class="w-full bg-primary h-full rounded-t-lg" style="height: 92%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-on-surface-variant px-1">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</section>
+<!-- Related Routines -->
+<section class="glass-panel rounded-3xl p-md shadow-sm">
+<h4 class="font-label-md text-on-surface-variant mb-md">Connected Routines</h4>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm p-sm rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary/10 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md">Morning Stillness</p>
+<p class="font-label-sm text-on-surface-variant">Daily • 15 mins</p>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md">Evening Reflection</p>
+<p class="font-label-sm text-on-surface-variant">Mon, Wed, Fri • 10 mins</p>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Timeline of Achievements (Horizontal/Wide) -->
+<section class="glass-panel rounded-3xl p-lg shadow-sm">
+<h4 class="font-headline-md text-headline-md mb-lg">Journey Timeline</h4>
+<div class="flex gap-md overflow-x-auto pb-md custom-scrollbar timeline-line relative">
+<!-- Event 1 -->
+<div class="min-w-[200px] relative z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface mb-md">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+<p class="font-label-sm text-primary mb-xs">May 15</p>
+<h5 class="font-label-md text-on-surface">Goal Commenced</h5>
+<p class="font-label-sm text-on-surface-variant mt-xs">Initial baseline assessment established.</p>
+</div>
+<!-- Event 2 -->
+<div class="min-w-[200px] relative z-10">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface mb-md">
+<span class="material-symbols-outlined text-[12px] text-white">check</span>
+</div>
+<p class="font-label-sm text-primary mb-xs">Jun 20</p>
+<h5 class="font-label-md text-on-surface">Heart Rate Var Level 1</h5>
+<p class="font-label-sm text-on-surface-variant mt-xs">Reached target HRV during meditation sessions.</p>
+</div>
+<!-- Event 3 -->
+<div class="min-w-[200px] relative z-10">
+<div class="w-6 h-6 rounded-full bg-white border-2 border-primary flex items-center justify-center ring-4 ring-surface mb-md">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<p class="font-label-sm text-primary mb-xs">In Progress</p>
+<h5 class="font-label-md text-on-surface">Social Calmness</h5>
+<p class="font-label-sm text-on-surface-variant mt-xs">Testing resilience in high-stress meetings.</p>
+</div>
+<!-- Event 4 -->
+<div class="min-w-[200px] relative z-10">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-outline flex items-center justify-center ring-4 ring-surface mb-md">
+</div>
+<p class="font-label-sm text-on-surface-variant mb-xs">Nov 01</p>
+<h5 class="font-label-md text-on-surface">Peak Resilience</h5>
+<p class="font-label-sm text-on-surface-variant mt-xs">Future milestone for advanced composure.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 md:hidden backdrop-blur-xl bg-white/80 dark:bg-inverse-surface/80 border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-sm">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm">Insights</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for checking milestones
+        document.querySelectorAll('.milestone-checkbox').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('bg-primary');
+                this.innerHTML = this.classList.contains('bg-primary') ? '<span class="material-symbols-outlined text-base text-white">check</span>' : '';
+            });
+        });
+
+        // Simple hover effect for cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

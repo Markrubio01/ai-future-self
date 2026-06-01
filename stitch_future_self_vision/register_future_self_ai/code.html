@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | Future Self AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .password-strength-bar {
+            height: 4px;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#eff4ff",
+                      "primary": "#4648d4",
+                      "secondary-fixed-dim": "#ffb2b9",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-container": "#fe7488",
+                      "on-surface-variant": "#464554",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "outline-variant": "#c7c4d7",
+                      "surface": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary-fixed-variant": "#891933",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "outline": "#767586",
+                      "primary-container": "#6063ee",
+                      "tertiary-container": "#8455ef",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#ffdadc",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#213145",
+                      "surface-tint": "#494bd6",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#400010",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#0b1c30",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-container": "#730425",
+                      "surface-dim": "#cbdbf5",
+                      "on-primary-container": "#fffbff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-primary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "secondary": "#a93349",
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-primary": "#c0c1ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "tertiary": "#6b38d4",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "container-max": "1280px",
+                      "base": "4px",
+                      "xs": "8px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Subtle Background Elements -->
+<div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+<div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full animate-fade-in"></div>
+<div class="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] bg-secondary/10 blur-[120px] rounded-full animate-fade-in" style="animation-delay: 0.5s;"></div>
+</div>
+<!-- Registration Card -->
+<main class="w-full max-w-[480px] animate-slide-up">
+<div class="glass-panel rounded-[24px] border border-outline-variant p-md md:p-lg shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<!-- Header Section -->
+<div class="text-center mb-lg">
+<div class="inline-flex items-center justify-center w-12 h-12 bg-primary-container rounded-xl mb-md">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs tracking-tight">Future Self AI</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Begin your journey toward a vision-aligned life.</p>
+</div>
+<form class="space-y-sm" onsubmit="event.preventDefault();">
+<!-- Full Name -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface block ml-1" for="name">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline/60" id="name" placeholder="Alex Rivera" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface block ml-1" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline/60" id="email" placeholder="alex@vision.ai" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface block ml-1" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-12 pr-12 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline/60" id="password" oninput="updateStrength(this.value)" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="px-1 pt-1">
+<div class="w-full bg-outline-variant/30 rounded-full h-1 overflow-hidden">
+<div class="password-strength-bar bg-error" id="strength-bar"></div>
+</div>
+<div class="font-label-sm text-label-sm text-outline mt-1" id="strength-text">At least 8 characters</div>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface block ml-1" for="confirm-password">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">verified_user</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline/60" id="confirm-password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start space-x-3 py-xs">
+<div class="relative flex items-center mt-1">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-outline-variant transition-all checked:bg-primary checked:border-primary" id="terms" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none text-[16px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">check</span>
+</div>
+<label class="font-label-sm text-label-sm text-on-surface-variant leading-tight cursor-pointer" for="terms">
+                        I accept the <a class="text-primary hover:underline" href="#">Terms of Service</a> and <a class="text-primary hover:underline" href="#">Privacy Policy</a> regarding my personal growth data.
+                    </label>
+</div>
+<!-- Action Buttons -->
+<div class="pt-sm space-y-md">
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-white font-label-md text-label-md rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md shadow-primary/20">
+                        Create Account
+                    </button>
+<div class="relative flex items-center py-base">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm text-outline">OR CONTINUE WITH</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest border border-outline-variant flex items-center justify-center space-x-3 rounded-xl hover:bg-surface-container-low transition-colors group">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">Google</span>
+</button>
+</div>
+<div class="text-center pt-md">
+<p class="font-label-md text-label-md text-on-surface-variant">
+                        Already have an account? <a class="text-primary font-bold hover:underline" href="#">Log in</a>
+</p>
+</div>
+</form>
+</div>
+<!-- Footer Visual -->
+<div class="mt-md flex justify-center items-center space-x-sm opacity-60">
+<span class="material-symbols-outlined text-[16px] text-outline">verified</span>
+<span class="font-label-sm text-label-sm text-outline">Enterprise-grade security for your data</span>
+</div>
+</main>
+<script>
+        function updateStrength(val) {
+            const bar = document.getElementById('strength-bar');
+            const text = document.getElementById('strength-text');
+            
+            let score = 0;
+            if (val.length > 0) score += 20;
+            if (val.length >= 8) score += 20;
+            if (/[A-Z]/.test(val)) score += 20;
+            if (/[0-9]/.test(val)) score += 20;
+            if (/[^A-Za-z0-9]/.test(val)) score += 20;
+
+            bar.style.width = score + '%';
+            
+            if (score === 0) {
+                bar.className = 'password-strength-bar bg-error';
+                text.innerText = 'At least 8 characters';
+                text.className = 'font-label-sm text-label-sm text-outline mt-1';
+            } else if (score <= 40) {
+                bar.className = 'password-strength-bar bg-error';
+                text.innerText = 'Weak password';
+                text.className = 'font-label-sm text-label-sm text-error mt-1';
+            } else if (score <= 80) {
+                bar.className = 'password-strength-bar bg-secondary-container';
+                text.innerText = 'Good password';
+                text.className = 'font-label-sm text-label-sm text-secondary mt-1';
+            } else {
+                bar.className = 'password-strength-bar bg-primary';
+                text.innerText = 'Strong vision-secured password';
+                text.className = 'font-label-sm text-label-sm text-primary mt-1';
+            }
+        }
+
+        // Add subtle mouse move effect to the panel
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-panel');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                    card.style.border = `1px solid rgba(70, 72, 212, 0.2)`;
+                } else {
+                    card.style.border = `1px solid rgba(199, 196, 215, 1)`;
+                }
+            });
+        });
+    </script>
+</body></html>

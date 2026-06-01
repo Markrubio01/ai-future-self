@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | Future Self AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .settings-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            outline: none;
+        }
+        .settings-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #4648d4;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#fffbff",
+                      "on-surface-variant": "#464554",
+                      "on-secondary-fixed-variant": "#891933",
+                      "secondary-fixed-dim": "#ffb2b9",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-container": "#e5eeff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "secondary-fixed": "#ffdadc",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e9ddff",
+                      "outline": "#767586",
+                      "surface-dim": "#cbdbf5",
+                      "on-surface": "#0b1c30",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "surface-variant": "#d3e4fe",
+                      "secondary": "#a93349",
+                      "surface-tint": "#494bd6",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "outline-variant": "#c7c4d7",
+                      "secondary-container": "#fe7488",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "on-tertiary-container": "#fffbff",
+                      "on-secondary-container": "#730425",
+                      "surface-container-low": "#eff4ff",
+                      "primary-container": "#6063ee",
+                      "tertiary-container": "#8455ef",
+                      "primary-fixed": "#e1e0ff",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#c0c1ff",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "primary": "#4648d4",
+                      "on-secondary-fixed": "#400010",
+                      "error-container": "#ffdad6",
+                      "on-background": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed": "#23005c",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary": "#6b38d4",
+                      "on-primary-fixed": "#07006c",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "gutter": "24px",
+                      "xs": "8px",
+                      "container-max": "1280px",
+                      "base": "4px",
+                      "sm": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Geist"],
+                      "label-sm": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-md h-screen w-64 fixed left-0 top-0 bg-white/80 backdrop-blur-xl border-r border-outline-variant shadow-sm z-50">
+<div class="px-md mb-lg">
+<h1 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Future Self AI</h1>
+<p class="text-on-surface-variant text-label-md mt-1">Visionary Growth</p>
+</div>
+<nav class="flex-1 space-y-1 px-sm">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">chat</span>
+<span class="font-label-md">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">emoji_events</span>
+<span class="font-label-md">Goals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">event_repeat</span>
+<span class="font-label-md">Routines</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">menu_book</span>
+<span class="font-label-md">Journal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">query_stats</span>
+<span class="font-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">auto_awesome</span>
+<span class="font-label-md">Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">person</span>
+<span class="font-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-4 border-primary bg-primary-container/10 transition-all duration-200 rounded-l-xl group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-md py-md flex items-center gap-3">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_rmrVZZ0m-jtUzta83zhNcQ9p8BS7tmRq3mVwLUWlPhIyecX9xrtBW-8-WHJSnW4grrU8ZN6_P5EaCKe_X90ZbZu2wvyYhCuACf9ejDY-QefRp2y6dTZzdNApX1BtVBDMT0R4AGsWWNdDrhuubunzD4gcnKdF5H6wyUtCl3xcmkF4t3BdT9AqAhyL2CXZAj0Ho2GWAtC1C0_x9APDYmi-o8AJAw7yiZjbyeZ5fM6xCPB7uT-Da_ON6sv698p0P71_x75OfKzl5R-d"/>
+<div>
+<p class="font-label-md text-on-surface font-bold leading-none">Alex Rivera</p>
+<p class="text-xs text-on-surface-variant">Pro Member</p>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-40 ml-0 md:ml-64 backdrop-blur-xl bg-white/80 border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Settings</h2>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:opacity-80 transition-opacity active:scale-95 text-on-surface-variant relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-2 hover:opacity-80 transition-opacity active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:ml-64 p-gutter max-w-container-max mx-auto pb-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Settings Tabs Sidebar (Internal) -->
+<div class="lg:col-span-3">
+<div class="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-4 lg:pb-0 scrollbar-hide">
+<button class="tab-trigger flex items-center gap-3 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:bg-surface-container" id="btn-profile" onclick="switchTab('profile')">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md">Profile</span>
+</button>
+<!-- Notifications removed from sidebar as per request -->
+<button class="tab-trigger flex items-center gap-3 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:bg-surface-container" id="btn-appearance" onclick="switchTab('appearance')">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-label-md">Appearance</span>
+</button>
+<button class="tab-trigger flex items-center gap-3 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-200 text-on-surface-variant hover:bg-surface-container" id="btn-privacy" onclick="switchTab('privacy')">
+<span class="material-symbols-outlined">lock</span>
+<span class="font-label-md">Privacy</span>
+</button>
+<button class="tab-trigger active flex items-center gap-3 px-4 py-3 rounded-xl whitespace-nowrap transition-all duration-200 bg-primary-container text-on-primary-container shadow-md" id="btn-ai-personality" onclick="switchTab('ai-personality')">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md">AI Personality</span>
+</button>
+</div>
+</div>
+<!-- Settings Canvas -->
+<div class="lg:col-span-9 space-y-md">
+<!-- AI Personality Tab Content -->
+<div class="tab-content transition-all duration-300" id="ai-personality">
+<div class="bg-white/80 rounded-3xl p-md border border-outline-variant shadow-sm space-y-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AI Personality</h3>
+<p class="text-on-surface-variant">Tailor how your Future Self AI communicates and motivates you. These settings refine the underlying neural tone of your digital mentor.</p>
+</div>
+<!-- Sliders Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Slider 1 -->
+<div class="space-y-4">
+<div class="flex justify-between text-label-md">
+<span class="text-secondary font-bold">Supportive</span>
+<span class="text-primary font-bold">Tough</span>
+</div>
+<input class="settings-slider" max="100" min="1" type="range" value="30"/>
+<p class="text-xs text-on-surface-variant text-center px-4">Balance empathy with direct accountability.</p>
+</div>
+<!-- Slider 2 -->
+<div class="space-y-4">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant font-bold">Funny</span>
+<span class="text-on-surface-variant font-bold">Serious</span>
+</div>
+<input class="settings-slider" max="100" min="1" type="range" value="65"/>
+<p class="text-xs text-on-surface-variant text-center px-4">Choose between lighthearted wit or professional focus.</p>
+</div>
+<!-- Slider 3 -->
+<div class="space-y-4">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant font-bold">Short</span>
+<span class="text-on-surface-variant font-bold">Detailed</span>
+</div>
+<input class="settings-slider" max="100" min="1" type="range" value="80"/>
+<p class="text-xs text-on-surface-variant text-center px-4">Concise summaries versus deep-dive explorations.</p>
+</div>
+<!-- Slider 4 -->
+<div class="space-y-4">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant font-bold">Relaxed</span>
+<span class="text-on-surface-variant font-bold">Disciplined</span>
+</div>
+<input class="settings-slider" max="100" min="1" type="range" value="45"/>
+<p class="text-xs text-on-surface-variant text-center px-4">Casual guidance versus rigid growth structuring.</p>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant flex justify-end gap-4">
+<button class="px-6 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-variant transition-colors font-label-md">Reset to Default</button>
+<button class="px-8 py-2 rounded-full bg-primary text-white hover:opacity-90 transition-all font-label-md shadow-lg shadow-primary/20">Apply Evolution</button>
+</div>
+</div>
+<!-- AI Context Card -->
+<div class="mt-md bg-gradient-to-br from-primary-container to-tertiary-container rounded-3xl p-md text-white relative overflow-hidden group">
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-md">
+<div class="p-4 bg-white/20 backdrop-blur-md rounded-2xl">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-1">Dynamic Neural Growth</h4>
+<p class="opacity-90">Your Future Self AI learns from every interaction. These sliders provide a base, but the personality will naturally adjust to what helps you achieve the most.</p>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-700"></div>
+</div>
+</div>
+<!-- Fallback Hidden Tabs (Placeholder) -->
+<div class="tab-content hidden space-y-md" id="profile">
+<div class="bg-white/80 rounded-3xl p-md border border-outline-variant text-center py-20">
+<span class="material-symbols-outlined text-6xl text-primary/30 mb-4">account_circle</span>
+<h3 class="font-headline-md text-on-surface">Profile Settings</h3>
+<p class="text-on-surface-variant">Update your core identity and contact details.</p>
+</div>
+</div>
+<div class="tab-content hidden space-y-md" id="appearance">
+<div class="bg-white/80 rounded-3xl p-md border border-outline-variant text-center py-20">
+<span class="material-symbols-outlined text-6xl text-primary/30 mb-4">palette</span>
+<h3 class="font-headline-md text-on-surface">Appearance</h3>
+<p class="text-on-surface-variant">Personalize the look and feel of your experience.</p>
+</div>
+</div>
+<div class="tab-content hidden space-y-md" id="privacy">
+<div class="bg-white/80 rounded-3xl p-md border border-outline-variant text-center py-20">
+<span class="material-symbols-outlined text-6xl text-primary/30 mb-4">lock</span>
+<h3 class="font-headline-md text-on-surface">Privacy Settings</h3>
+<p class="text-on-surface-variant">Control your data and security preferences.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 md:hidden backdrop-blur-xl bg-white/80 border-t border-outline-variant rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-sm text-label-sm">Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show target content
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            // Reset all buttons
+            document.querySelectorAll('.tab-trigger').forEach(btn => {
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+                btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container');
+            });
+
+            // Set active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container');
+                activeBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+            }
+        }
+
+        // Floating particle effect for the background
+        const canvasContainer = document.createElement('div');
+        canvasContainer.className = 'fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-50';
+        document.body.appendChild(canvasContainer);
+
+        for (let i = 0; i < 5; i++) {
+            const blob = document.createElement('div');
+            const size = Math.random() * 300 + 200;
+            blob.style.width = `${size}px`;
+            blob.style.height = `${size}px`;
+            blob.style.position = 'absolute';
+            blob.style.borderRadius = '50%';
+            blob.style.background = i % 2 === 0 ? 'rgba(70, 72, 212, 0.05)' : 'rgba(169, 51, 73, 0.05)';
+            blob.style.filter = 'blur(60px)';
+            blob.style.top = `${Math.random() * 100}%`;
+            blob.style.left = `${Math.random() * 100}%`;
+            blob.style.transition = 'transform 20s linear';
+            canvasContainer.appendChild(blob);
+            
+            setTimeout(() => {
+                moveBlob(blob);
+            }, 100);
+        }
+
+        function moveBlob(el) {
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            el.style.transform = `translate(${x}px, ${y}px)`;
+            setTimeout(() => moveBlob(el), 20000);
+        }
+    </script>
+</body></html>

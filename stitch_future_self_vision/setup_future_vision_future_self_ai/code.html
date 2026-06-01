@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Self AI - Setup Wizard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .gradient-text {
+      background: linear-gradient(to right, #4648d4, #a93349);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-border-card {
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      z-index: 1;
+    }
+    .gradient-border-card::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      background: linear-gradient(135deg, #4648d4 0%, #a93349 100%);
+      border-radius: 25px;
+      z-index: -1;
+      opacity: 0.1;
+    }
+    .step-indicator-active {
+      width: 2rem;
+      transition: width 0.3s ease;
+    }
+    .scroll-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scroll-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eff4ff",
+            "primary": "#4648d4",
+            "secondary-fixed-dim": "#ffb2b9",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-high": "#dce9ff",
+            "secondary-container": "#fe7488",
+            "on-surface-variant": "#464554",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline-variant": "#c7c4d7",
+            "surface": "#f8f9ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container": "#e5eeff",
+            "on-secondary": "#ffffff",
+            "outline": "#767586",
+            "primary-container": "#6063ee",
+            "tertiary-container": "#8455ef",
+            "primary-fixed-dim": "#c0c1ff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#ffdadc",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-surface": "#213145",
+            "surface-tint": "#494bd6",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-surface": "#0b1c30",
+            "surface-variant": "#d3e4fe",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#fffbff",
+            "background": "#f8f9ff",
+            "on-tertiary-container": "#fffbff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#23005c",
+            "on-primary-fixed": "#07006c",
+            "on-background": "#0b1c30",
+            "secondary": "#a93349",
+            "primary-fixed": "#e1e0ff",
+            "inverse-primary": "#c0c1ff",
+            "tertiary-fixed": "#e9ddff",
+            "tertiary": "#6b38d4",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "80px",
+            "container-max": "1280px",
+            "base": "4px",
+            "xs": "8px",
+            "sm": "16px",
+            "md": "24px",
+            "lg": "48px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-md": ["Geist"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Geist"],
+            "display-lg": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-lg-mobile": ["Geist"],
+            "label-sm": ["Geist"]
+          },
+          "fontSize": {
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/20">
+<!-- Suppression Logic: Onboarding screen hides TopAppBar & SideNav -->
+<main class="min-h-screen flex flex-col items-center justify-start py-lg px-md md:px-xl">
+<!-- Progress Indicator -->
+<div class="w-full max-w-3xl flex items-center justify-between mb-lg">
+<div class="flex gap-2">
+<div class="h-2 w-4 rounded-full bg-outline-variant"></div>
+<div class="h-2 w-4 rounded-full bg-outline-variant"></div>
+<div class="h-2 w-4 rounded-full bg-outline-variant"></div>
+<div class="h-2 w-4 rounded-full bg-outline-variant"></div>
+<div class="h-2 w-4 rounded-full bg-outline-variant"></div>
+<div class="h-2 step-indicator-active rounded-full bg-primary shadow-sm shadow-primary/40"></div>
+</div>
+<span class="font-label-md text-label-md text-outline">Step 6 of 6</span>
+</div>
+<!-- Hero Content -->
+<header class="w-full max-w-3xl text-center mb-lg">
+<h1 class="font-display-lg text-display-lg gradient-text mb-sm tracking-tight">Tell me about the version of us that made it.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Close your eyes and visualize the human you've become. Let's define the blueprint for your Future Self so the AI can guide you there.
+      </p>
+</header>
+<!-- Main Content Canvas -->
+<section class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Visionary Textareas: Bento Layout Left -->
+<div class="md:col-span-8 flex flex-col gap-gutter">
+<!-- Vision Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+              One year from now...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="What are you doing? Where are you living?"></textarea>
+</div>
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+              Five years from now...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="Describe your biggest achievement and daily peace."></textarea>
+</div>
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+              Habits...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="What rituals does Future You swear by?"></textarea>
+</div>
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+              Problems solved...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="What current struggle is a distant memory for them?"></textarea>
+</div>
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">weekend</span>
+              Weekends...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="How do they recharge and enjoy their time?"></textarea>
+</div>
+<div class="gradient-border-card p-md shadow-sm">
+<label class="font-label-md text-label-md text-primary mb-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+              Handling stress...
+            </label>
+<textarea class="w-full bg-surface border-none focus:ring-2 focus:ring-primary/20 rounded-xl font-body-md text-body-md p-sm min-h-[120px] resize-none" placeholder="How does their mindset differ from yours today?"></textarea>
+</div>
+</div>
+<!-- The "Never Forget" Section -->
+<div class="gradient-border-card p-md md:p-lg shadow-sm bg-gradient-to-br from-white to-surface-container-low">
+<label class="font-headline-md text-headline-md text-on-surface mb-sm block">What should Future You never forget about you?</label>
+<textarea class="w-full bg-white/50 backdrop-blur-sm border-2 border-outline-variant focus:border-primary focus:ring-0 rounded-2xl font-body-lg text-body-lg p-md min-h-[160px] italic shadow-inner" placeholder="A message to your future self about your current courage, your 'why', or a specific memory..."></textarea>
+</div>
+</div>
+<!-- Personality Selectors: Sidebar Right -->
+<aside class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Image Card -->
+<div class="rounded-3xl overflow-hidden aspect-[4/5] relative group shadow-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene digital portrait of a person sitting in quiet reflection overlooking a vast, mist-covered futuristic valley at sunrise. The lighting is ethereal and soft, with a palette of pale indigo, soft rose, and warm gold. The composition is minimalist and cinematic, evoking a sense of deep inner peace and visionary foresight within a modern, clean UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt-bhW-8ZWZQt-JtntItxlGSHD01PKiQkSyRJiYPL1rg7-N-HAJFxTw14OhuZzdP075Awcg_I_RspckNIYdu0hU648PkSlzzjHfxB27Ifi90sIXztSJGLvWjNEe4G50lLXqabDWj7wL7lVRhO9mGQQT27qwt8UBAasKUYG5lQRHjDEfoBIxDqwHLN5XW3APzoLGplMJFGdqsDjRkKMYXuToxoBpbWWANAoBp8FC4ElawKNEQCjJPoJyiTVE2P0STJIMExA2SbfL5NJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-md">
+<p class="text-white font-label-md italic">"The future belongs to those who believe in the beauty of their dreams."</p>
+</div>
+</div>
+<!-- Relationship Type -->
+<div class="glass-panel p-md rounded-[32px] border border-outline-variant shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-md">AI Persona</h3>
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Relationship Type</p>
+<div class="grid grid-cols-2 gap-xs">
+<button class="rel-btn p-xs rounded-xl border border-outline-variant text-label-md flex flex-col items-center gap-1 hover:bg-primary/5 transition-all bg-white" onclick="selectPersona(this, 'rel')">
+<span class="material-symbols-outlined text-primary">diversity_3</span>
+                Best Friend
+              </button>
+<button class="rel-btn p-xs rounded-xl border border-outline-variant text-label-md flex flex-col items-center gap-1 hover:bg-primary/5 transition-all bg-white" onclick="selectPersona(this, 'rel')">
+<span class="material-symbols-outlined text-primary">school</span>
+                Mentor
+              </button>
+<button class="rel-btn p-xs rounded-xl border border-outline-variant text-label-md flex flex-col items-center gap-1 hover:bg-primary/5 transition-all bg-white" onclick="selectPersona(this, 'rel')">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+                Logic Bot
+              </button>
+<button class="rel-btn p-xs rounded-xl border border-outline-variant text-label-md flex flex-col items-center gap-1 hover:bg-primary/5 transition-all bg-white border-primary bg-primary/5 ring-1 ring-primary" onclick="selectPersona(this, 'rel')">
+<span class="material-symbols-outlined text-primary">psychology</span>
+                Philosopher
+              </button>
+</div>
+</div>
+<div class="space-y-sm mt-md">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Communication Style</p>
+<div class="flex flex-col gap-xs">
+<label class="flex items-center gap-sm p-sm bg-white rounded-xl border border-outline-variant cursor-pointer hover:border-primary transition-colors">
+<input checked="" class="text-primary focus:ring-primary" name="comm" type="radio"/>
+<span class="font-label-md">Gentle &amp; Supportive</span>
+</label>
+<label class="flex items-center gap-sm p-sm bg-white rounded-xl border border-outline-variant cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="comm" type="radio"/>
+<span class="font-label-md">Direct &amp; Challenging</span>
+</label>
+<label class="flex items-center gap-sm p-sm bg-white rounded-xl border border-outline-variant cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="comm" type="radio"/>
+<span class="font-label-md">Tough Love</span>
+</label>
+<label class="flex items-center gap-sm p-sm bg-white rounded-xl border border-outline-variant cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="comm" type="radio"/>
+<span class="font-label-md">Clinical &amp; Scientific</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+</section>
+<!-- Navigation Actions -->
+<footer class="w-full max-w-5xl mt-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">arrow_back</span>
+        Previous Step
+      </button>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex flex-col items-end">
+<p class="font-label-sm text-label-sm text-outline">Ready to finalize?</p>
+<p class="font-body-md text-body-md font-bold">The Vision is clear.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-secondary text-white font-headline-md px-lg py-md rounded-full shadow-lg shadow-primary/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+          Manifest My Future
+          <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</footer>
+</main>
+<!-- Interactive Script for Persona Selection -->
+<script>
+    function selectPersona(btn, group) {
+      const buttons = document.querySelectorAll(`.${group}-btn`);
+      buttons.forEach(b => {
+        b.classList.remove('border-primary', 'bg-primary/5', 'ring-1', 'ring-primary');
+        b.classList.add('bg-white');
+      });
+      btn.classList.add('border-primary', 'bg-primary/5', 'ring-1', 'ring-primary');
+      btn.classList.remove('bg-white');
+      
+      // Feedback pulse
+      btn.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        btn.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // Add some soft parallax or mouse tracking for background if needed
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      // Subtle movement logic could go here for more "AI feel"
+    });
+  </script>
+</body></html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Self AI - Routines Management</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#eff4ff",
+                    "primary": "#4648d4",
+                    "secondary-fixed-dim": "#ffb2b9",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-container": "#fe7488",
+                    "on-surface-variant": "#464554",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#c7c4d7",
+                    "surface": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#213145",
+                    "surface-tint": "#494bd6",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#400010",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#0b1c30",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-container": "#730425",
+                    "surface-dim": "#cbdbf5",
+                    "on-primary-container": "#fffbff",
+                    "background": "#f8f9ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#23005c",
+                    "on-primary-fixed": "#07006c",
+                    "on-background": "#0b1c30",
+                    "secondary": "#a93349",
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-primary": "#c0c1ff",
+                    "tertiary-fixed": "#e9ddff",
+                    "tertiary": "#6b38d4",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "container-max": "1280px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            background: linear-gradient(135deg, #4648d4 0%, #a93349 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c7c4d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col h-full py-md h-screen w-64 fixed left-0 top-0 bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-r border-outline-variant dark:border-outline shadow-sm z-50">
+<div class="px-md mb-lg">
+<h1 class="font-display-lg text-display-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Future Self AI</h1>
+<p class="text-on-surface-variant font-label-md mt-1">Visionary Growth</p>
+</div>
+<div class="flex-1 px-sm space-y-1 custom-scrollbar overflow-y-auto">
+<!-- Nav Items -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-md">Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-md">Goals</span>
+</a>
+<!-- Active Item: Routines -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary dark:text-primary-fixed-dim font-bold border-r-4 border-primary hover:bg-primary-container/10 transition-all duration-200 scale-102 translate-x-1" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-label-md">Routines</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md">Journal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md">Insights</span>
+</a>
+</div>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-primary-container/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Top AppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-40 ml-0 md:ml-64 backdrop-blur-xl bg-white/80 dark:bg-inverse-surface/80 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary">menu</span>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Routines</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48" placeholder="Search routines..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">notifications</button>
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" data-alt="A clean and professional headshot of a young adult looking directly at the camera with a slight, friendly smile. The lighting is bright and airy, typical of a modern studio, with a soft blur in the background to emphasize the person. The overall color palette is composed of cool blues and soft whites, matching a high-end minimalist design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMzM0mTmQlauxsJwNsIP1UXz8j9u1MDDXsgbOVHj1nyN5C7CrOkELVO3u1yAlNtz82oeYftW9FBEXBCQPGQb3NCqR2Y0Yddiup5SsQ7tGvpM1yarUiXRnM6jblBnQBZaBrDZSvCsOHhSpVQaoT-VKE91WCZR9hwYLiHM1QMWwARy6r8p-O87YAXX4HYhGCCjBFtGZRTyYvjbiTWPAYfn_OzIrc10-8rNkYxKXXzHvuufrMdGYetso_OIfdvuML_2hQ-L7vyH1Nbfe"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-0 md:ml-64 p-gutter pb-32">
+<!-- Header Actions Section -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-lg">
+<div class="flex items-center gap-2 bg-surface-container rounded-xl p-1 w-fit">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-primary shadow-sm font-label-md transition-all" id="listViewBtn">
+<span class="material-symbols-outlined text-[18px]">list</span> List
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/50 font-label-md transition-all" id="calendarViewBtn">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span> Calendar
+                </button>
+</div>
+<button class="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">add</span> Create Routine
+            </button>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar mb-md">
+<span class="px-4 py-1.5 rounded-full bg-primary text-white text-label-sm cursor-pointer whitespace-nowrap">All Routines</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10 text-label-sm cursor-pointer transition-colors whitespace-nowrap">Daily Habits</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10 text-label-sm cursor-pointer transition-colors whitespace-nowrap">Mindfulness</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10 text-label-sm cursor-pointer transition-colors whitespace-nowrap">Physical Health</span>
+<span class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10 text-label-sm cursor-pointer transition-colors whitespace-nowrap">Work-Focus</span>
+</div>
+<!-- Routines Grid/List -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="routinesGrid">
+<!-- Routine Card 1 -->
+<div class="glass-panel border border-outline-variant p-md rounded-[24px] hover:shadow-xl hover:shadow-primary/5 transition-all group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">self_care</span>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Morning Meditation</h3>
+<p class="text-on-surface-variant font-label-md mb-md">Start your day with clarity and focus.</p>
+<div class="space-y-3 mb-lg">
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Frequency</span>
+<span class="text-on-surface font-semibold">Daily</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Reminder</span>
+<span class="text-on-surface font-semibold">07:00 AM</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Status</span>
+<span class="px-2 py-0.5 rounded-md bg-green-100 text-green-700 font-bold">Active</span>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm text-outline">Completion Rate</span>
+<span class="text-label-sm font-bold text-primary">92%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+<!-- Routine Card 2 -->
+<div class="glass-panel border border-outline-variant p-md rounded-[24px] hover:shadow-xl hover:shadow-primary/5 transition-all group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Weekly Deep Gym</h3>
+<p class="text-on-surface-variant font-label-md mb-md">High-intensity strength training.</p>
+<div class="space-y-3 mb-lg">
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Frequency</span>
+<span class="text-on-surface font-semibold">3x Weekly</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Reminder</span>
+<span class="text-on-surface font-semibold">05:30 PM</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Status</span>
+<span class="px-2 py-0.5 rounded-md bg-green-100 text-green-700 font-bold">Active</span>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm text-outline">Completion Rate</span>
+<span class="text-label-sm font-bold text-secondary">68%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<!-- Routine Card 3 -->
+<div class="glass-panel border border-outline-variant p-md rounded-[24px] hover:shadow-xl hover:shadow-primary/5 transition-all group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_stories</span>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Nightly Reflection</h3>
+<p class="text-on-surface-variant font-label-md mb-md">Journal and review daily goals.</p>
+<div class="space-y-3 mb-lg">
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Frequency</span>
+<span class="text-on-surface font-semibold">Daily</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Reminder</span>
+<span class="text-on-surface font-semibold">10:00 PM</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Status</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-outline font-bold">Paused</span>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm text-outline">Completion Rate</span>
+<span class="text-label-sm font-bold text-tertiary">85%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<!-- Routine Card 4 -->
+<div class="glass-panel border border-outline-variant p-md rounded-[24px] hover:shadow-xl hover:shadow-primary/5 transition-all group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">code</span>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">more_vert</button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Deep Work Sprint</h3>
+<p class="text-on-surface-variant font-label-md mb-md">90 minutes of focused coding/writing.</p>
+<div class="space-y-3 mb-lg">
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Frequency</span>
+<span class="text-on-surface font-semibold">Weekdays</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Reminder</span>
+<span class="text-on-surface font-semibold">09:30 AM</span>
+</div>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-outline uppercase tracking-wider">Status</span>
+<span class="px-2 py-0.5 rounded-md bg-green-100 text-green-700 font-bold">Active</span>
+</div>
+</div>
+<div class="pt-md border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm text-outline">Completion Rate</span>
+<span class="text-label-sm font-bold text-primary">45%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary/60 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<!-- Insight Section (Asymmetric Bento Style) -->
+<div class="lg:col-span-2 glass-panel border-2 border-primary/20 p-md rounded-[24px] bg-gradient-to-br from-white via-surface to-surface-container-low flex flex-col md:flex-row gap-lg">
+<div class="flex-1">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span class="font-label-md uppercase tracking-widest">AI Visionary Insight</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-4">Your "Deep Work" routine is slipping.</h2>
+<p class="text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                        Data suggests your focus peaks at 10:15 AM rather than 09:30 AM. Adjusting your reminder might improve your completion rate by up to 22%. Your future self is more productive when you start later.
+                    </p>
+<button class="px-6 py-2.5 rounded-full border border-primary text-primary font-label-md hover:bg-primary hover:text-white transition-all">Optimize Routine</button>
+</div>
+<div class="w-full md:w-64 h-48 md:h-auto rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist data visualization chart showing a gradient line rising toward the top right corner. The colors transition from soft indigo to a vibrant rose. The background is a crisp, high-key white with subtle architectural grid lines, symbolizing growth, progress, and clarity in a modern digital management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvZ5l_yfQFSg5Q933s8y6lUxWER-fV-t4WlIcm49azh_43z32y6pBSPfpsuAQ6QHTdXTAG5hwxSq78TPUpXe5AfYJqJYVawAW6NjY1xsrKUUHyCDeFMchRybcZhDUeE9t2c1mQNdgYEYc9fgSzgPkK5l9IAe6xvQj1e5qVN4UvIS3XzcBgxPv-fB5b6bZWfwK1Q9QhNnTm2xrUJE_Bf7ZcBlSz3l9JnFcrNCaN0NF8zJAdxymh_0La720ynVvPsNn5tWspz2kmHH1B"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 md:hidden backdrop-blur-xl bg-white/80 dark:bg-inverse-surface/80 border-t border-outline-variant shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-sm">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="text-label-sm">Routines</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-sm">Journal</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-label-sm">Insights</span>
+</div>
+</footer>
+<script>
+        const listViewBtn = document.getElementById('listViewBtn');
+        const calendarViewBtn = document.getElementById('calendarViewBtn');
+        const routinesGrid = document.getElementById('routinesGrid');
+
+        listViewBtn.addEventListener('click', () => {
+            listViewBtn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+            listViewBtn.classList.remove('text-on-surface-variant');
+            calendarViewBtn.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+            calendarViewBtn.classList.add('text-on-surface-variant');
+            routinesGrid.classList.remove('lg:grid-cols-1');
+            routinesGrid.classList.add('lg:grid-cols-3', 'md:grid-cols-2');
+        });
+
+        calendarViewBtn.addEventListener('click', () => {
+            calendarViewBtn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+            calendarViewBtn.classList.remove('text-on-surface-variant');
+            listViewBtn.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+            listViewBtn.classList.add('text-on-surface-variant');
+            // Simplified view switch for demo
+            alert('Calendar view initialization...');
+        });
+
+        // Simple interaction for cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
